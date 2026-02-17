@@ -1,0 +1,38 @@
+import express from "express";
+import passport from "passport";
+
+const router = express.Router();
+
+router.get("/", (req, res) => {
+  res.send(
+    "<h1>Welcome to the Google OAuth Demo</h1><a href='/auth/google'>Login with Google</a>"
+  );
+});
+
+router.get(
+  "/auth/google",
+  passport.authenticate("google", {
+    scope: ["profile", "email"],
+    prompt: "select_account",
+  })
+);
+
+router.get(
+  "/auth/google/callback",
+  passport.authenticate("google", {
+    failureRedirect: "/",
+    successRedirect: "/profile",
+  })
+);
+
+router.get("/profile", (req, res) => {
+  res.json(req.user ?? "Missing user data");
+});
+
+router.get("/logout", (req, res) => {
+  req.logout(() => {
+    res.redirect("/");
+  });
+});
+
+export default router;
