@@ -34,4 +34,8 @@ const postSchema = {
     allowNull: false,
     defaultValue: true,
   },
+  likeCount: {
+    type: DataTypes.INTEGER,
+    defaultValue: 0,
+  },
 };

@@ -3,14 +3,15 @@ import app from "./index.js"; // import app
 import { connectDB } from "./config/connection.js";
 import "./models/index.js"; // load models
 import authRouter from "./routes/auth.routes.js";
+import postRouter from "./routes/post.routes.js";
+const port = process.env.PORT || 5000;
 
-const port = process.env.PORT || 8000;
-
-// 1️⃣ Connect DB
+// 1 Connect DB
 await connectDB();
 
-// 2️⃣ Attach routes AFTER middleware initialized
+// 2 Attach routes AFTER middleware initialized
 app.use("/", authRouter);
+app.use("/api/v1/post", postRouter);
 
-// 3️⃣ Start server
+//  Start server
 app.listen(port, () => console.log(`Server started on PORT: ${port}`));

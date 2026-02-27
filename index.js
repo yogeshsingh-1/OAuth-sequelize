@@ -16,9 +16,15 @@ app.use(
     resave: false,
     saveUninitialized: false,
     cookie: { secure: false },
-  }),
+  })
 );
 app.use(passport.initialize());
 app.use(passport.session());
+app.use((err, req, res, next) => {
+  return res.status(400).json({
+    success: false,
+    message: err.message || "Something went wrong",
+  });
+});
 
 export default app;

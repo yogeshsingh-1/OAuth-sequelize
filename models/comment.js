@@ -1,9 +1,11 @@
 import { DataTypes } from "sequelize";
 export default (sequelize) => {
   const Comment = sequelize.define("Comment", commentSchema, {
-    timeStamps: true,
+    timestamps: true,
     tableName: "Comment",
+    indexes: [{ fields: ["postId"] }, { fields: ["userId"] }],
   });
+  return Comment;
 };
 const commentSchema = {
   commentId: {
@@ -13,7 +15,11 @@ const commentSchema = {
   },
   userId: {
     type: DataTypes.INTEGER,
-    allowNull: true,
+    allowNull: false,
+  },
+  postId: {
+    type: DataTypes.INTEGER,
+    allowNull: false,
   },
   comment: {
     type: DataTypes.TEXT,

@@ -1,4 +1,4 @@
-import { DataTypes } from "sequelize";
+import { DataTypes, Op } from "sequelize";
 
 export default (sequelize) => {
   const User = sequelize.define(
@@ -17,7 +17,6 @@ export default (sequelize) => {
       email: {
         type: DataTypes.STRING,
         allowNull: false,
-        unique: true,
         validate: {
           isEmail: true,
         },
@@ -51,20 +50,22 @@ export default (sequelize) => {
       timestamps: true,
       indexes: [
         {
+          name: "uq_users_email", // ✅ custom constraint name
           unique: true,
-          fields: ["email"],
+          fields: ["email"]
         },
         {
+          name: "uq_users_googleId_not_null", // ✅ custom partial index name
           unique: true,
           fields: ["googleId"],
           where: {
             googleId: {
-              [sequelize.Sequelize.Op.ne]: null,
+              [Op.ne]: null,
             },
           },
         },
       ],
-    },
+    }
   );
 
   return User;
