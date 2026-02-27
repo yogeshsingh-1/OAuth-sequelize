@@ -2,7 +2,7 @@ import "dotenv/config"; // load env first
 import app from "./index.js"; // import app
 import { connectDB } from "./config/connection.js";
 import "./models/index.js"; // load models
-import authRouter from "./routes/auth.js";
+import authRouter from "./routes/auth.routes.js";
 
 const port = process.env.PORT || 8000;
 
