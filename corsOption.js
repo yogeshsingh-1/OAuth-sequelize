@@ -17,7 +17,6 @@ const corsOption = (req, callback) => {
       credentials: true,
     });
   }
-
   return callback(new Error("Not allowed by CORS"));
 };
 

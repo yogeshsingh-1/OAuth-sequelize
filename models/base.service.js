@@ -1,9 +1,10 @@
-class BaseService {
+class DbService {
   constructor() {}
 
   // CREATE
   async create(model, data) {
-    return await model.create(data);
+    const result = await model.create(data);
+    return result.toJSON();
   }
 
   // GET ALL
@@ -32,6 +33,15 @@ class BaseService {
     await record.destroy();
     return true;
   }
+
+  // find one
+  async findByFieldName(model, fieldName, value) {
+    const record = await model.findOne({
+      where: { [fieldName]: value },
+      raw: true,
+    });
+    return record;
+  }
 }
 
-export default BaseService;
+export default DbService;

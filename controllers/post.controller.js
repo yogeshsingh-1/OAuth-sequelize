@@ -2,7 +2,7 @@ import BaseConnection from "../models/base.service.js";
 class PostController {
   baseConnection;
   constructor() {
-    baseConnection = new BaseConnection();
+    this.baseConnection = new BaseConnection();
   }
   async add(req, res, next) {
     try {

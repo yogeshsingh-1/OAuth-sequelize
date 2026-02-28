@@ -13,5 +13,13 @@ await connectDB();
 app.use("/", authRouter);
 app.use("/api/v1/post", postRouter);
 
+// Global Error Handler
+app.use((err, req, res, next) => {
+  return res.status(err.status).json({
+    success: false,
+    message: err.message || "Something went wrong",
+  });
+});
+
 //  Start server
 app.listen(port, () => console.log(`Server started on PORT: ${port}`));
