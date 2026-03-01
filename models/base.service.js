@@ -1,3 +1,6 @@
+import { raw } from "express";
+import CustomError from "../utils/customerError.js";
+
 class DbService {
   constructor() {}
 
@@ -14,21 +17,21 @@ class DbService {
 
   // GET BY ID
   async findById(model, id) {
-    return await model.findByPk(id);
+    return await model.findByPk(id, { raw: true });
   }
 
   // UPDATE
-  async update(id, data) {
-    const record = await this.Model.findByPk(id);
-    if (!record) throw new Error("Record not found");
-
-    return await record.update(data);
+  async update(model, id, data) {
+    const record = await model.findByPk(id);
+    if (!record) throw new CustomError(404, "Record not found");
+    const updated = await record.update(data);
+    return updated.toJSON();
   }
 
   // DELETE
-  async delete(id) {
-    const record = await this.Model.findByPk(id);
-    if (!record) throw new Error("Record not found");
+  async delete(model, id) {
+    const record = await model.findByPk(id);
+    if (!record) throw new CustomError(404, "Record not found");
 
     await record.destroy();
     return true;

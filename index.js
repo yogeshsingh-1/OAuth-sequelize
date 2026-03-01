@@ -3,8 +3,8 @@ import cors from "cors";
 import session from "express-session";
 import passport from "passport";
 import "./config/passport.js"; // passport strategies
-import corsOption from "./corsOption.js";
 import cookieParser from "cookie-parser";
+import corsOption from "./utils/corsOption.js";
 const app = express();
 
 // middlewares
@@ -17,7 +17,7 @@ app.use(
     resave: false,
     saveUninitialized: false,
     cookie: { secure: false },
-  }),
+  })
 );
 app.use(cookieParser());
 app.use(passport.initialize());

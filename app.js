@@ -4,18 +4,22 @@ import { connectDB } from "./config/connection.js";
 import "./models/index.js"; // load models
 import authRouter from "./routes/auth.routes.js";
 import postRouter from "./routes/post.routes.js";
+import authMiddleware from "./middleware/auth.middleware.js";
 const port = process.env.PORT || 5000;
 
 // 1 Connect DB
 await connectDB();
 
 // 2 Attach routes AFTER middleware initialized
-app.use("/", authRouter);
-app.use("/api/v1/post", postRouter);
+// app.use("/", authRouter);
+// app.use("/api/v1/", authMiddleware, postRouter);
+
+app.use("/api/v1/auth", authRouter);
+app.use("/api/v1/post", authMiddleware, postRouter);
 
 // Global Error Handler
 app.use((err, req, res, next) => {
-  return res.status(err.status).json({
+  return res.status(err.status ?? 500).json({
     success: false,
     message: err.message || "Something went wrong",
   });

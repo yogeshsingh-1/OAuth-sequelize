@@ -10,9 +10,9 @@ const router = express.Router();
 // });
 
 // auth start
-router.post("/auth/signup", AuthController.signup);
-router.post("/auth/signin", AuthController.signIn);
-router.get("/auth/logout", AuthController.logOut);
+router.post("/signup", AuthController.signup);
+router.post("/signin", AuthController.signIn);
+router.get("/logout", AuthController.logOut);
 // auth end
 
 router.get(

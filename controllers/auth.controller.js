@@ -1,8 +1,8 @@
 import DbService from "../models/base.service.js";
 import db from "../models/index.js";
-import CustomError from "../customerError.js";
-import cookieOption from "../cookieOption.utils.js";
-import jwtUtils from "../jwt.utils.js";
+import CustomError from "../utils/customerError.js";
+import cookieOption from "../utils/cookieOption.utils.js";
+import jwtUtils from "../utils/jwt.utils.js";
 class AuthController {
   dbService;
   user;
